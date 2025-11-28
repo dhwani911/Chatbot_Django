@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chat with GPT</title>
+    <style>
+        h1 {
+            color: #005a8d;
+            font-weight: bold;
+            font-size: 35px;
+        }
+        form {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+        }
+        button {
+            background-color: #007acc;
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top:12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Ask GPT Something</h1>
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="prompt" rows="4" cols="50" placeholder="Type your question here..."></textarea><br>
+        <button type="submit">Send</button>
+    </form>
+    {% if response %}
+        <h2>GPT's Response:</h2>
+        <p>{{ response }}</p>
+    {% endif %}
+</body>
+</html>

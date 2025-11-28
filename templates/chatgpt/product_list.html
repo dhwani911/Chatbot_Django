@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<a href="/"
+   style="max-width:900px;margin:20px auto;font-family:sans-serif;FONT-WEIGHT: BOLD;FONT-SIZE:40PX;margin-right: 50px;">HOME</a>
+<a href="/products/"
+   style="max-width:900px;margin:20px auto;font-family:sans-serif;FONT-WEIGHT: BOLD;FONT-SIZE:40PX;margin-right: 50px;">PRODUCTS</a>
+<a href="/cart/" style="max-width:500px;margin:20px auto;font-family:sans-serif;FONT-WEIGHT: BOLD;FONT-SIZE:40PX;">GO TO
+    CART</a>
+<div class="container">
+    <div class="row mt-4">
+        <!--All Products -->
+        <div id="products" class="col-lg-9 mx-auto">
+            <div class="row mx-auto mp-2">
+                {% for product in products %}
+                <div class="card mx-auto mb-3" style="width: 18rem;">
+                    {% load static %}
+                    <img src="{% static 'images/' %}{{ product.image }}" width="150" height="220" class="card-img-top"
+                         alt="image">
+                    <div class="card-body">
+                        <h5 class="card-title">{{product.name}}</h5>
+                        <p class="card-text">{{product.description}}</p>
+                        <p class="card-text"><b> Rs. {{product.price}} </b></p>
+                        <a href="{% url 'cart_add' product.id %}" class="btn btn-primary" style="margin-right:40px;">Add
+                            to Cart</a>
+                        <a href="{% url 'cart_view' %}" class="btn btn-primary">Buy Now</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

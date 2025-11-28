@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div style="max-width:700px;margin:40px auto;font-family:sans-serif;text-align:center;">
+  <h2>🎉 Thank You!</h2>
+  <p>Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+  <p>We’ll send a confirmation email to <strong>{{ order.email }}</strong>.</p>
+
+  <h3 style="margin-top:30px;">Order Summary</h3>
+  <table style="width:100%;border-collapse:collapse;margin-top:15px;">
+    <thead>
+      <tr style="border-bottom:1px solid #ddd;">
+        <th style="padding:8px;text-align:left;">Product</th>
+        <th style="padding:8px;text-align:center;">Qty</th>
+        <th style="padding:8px;text-align:right;">Price</th>
+        <th style="padding:8px;text-align:right;">Line Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in order.items.all %}
+      <tr style="border-bottom:1px solid #f0f0f0;">
+        <td style="padding:8px;">{{ item.product.name }}</td>
+        <td style="padding:8px;text-align:center;">{{ item.quantity }}</td>
+        <td style="padding:8px;text-align:right;">${{ item.product.price }}</td>
+        <td style="padding:8px;text-align:right;">${{ item.line_total }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3" style="text-align:right;padding:8px;font-weight:bold;">Total:</td>
+        <td style="text-align:right;padding:8px;font-weight:bold;">
+          ${{ order.total_price }}
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <div style="margin-top:30px;">
+    <a href="{% url 'product_list' %}" 
+       style="background:#007bff;color:#fff;padding:10px 20px;
+              border-radius:6px;text-decoration:none;">
+      Continue Shopping
+    </a>
+  </div>
+</div>
+
+</body>
+</html>
